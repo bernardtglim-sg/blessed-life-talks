@@ -1,0 +1,52 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  activeNav?: string;
+}
+
+const { title, description = 'A blog about tech, life, and everything in between.', activeNav = '' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} | Blessed Life Talks</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/" class="logo">blog.</a>
+      <nav>
+        <a href="/" class:list={[{ active: activeNav === 'home' }]}>Home</a>
+        <a href="/categories" class:list={[{ active: activeNav === 'categories' }]}>Categories</a>
+        <a href="/about" class:list={[{ active: activeNav === 'about' }]}>About</a>
+        <a href="/contact" class:list={[{ active: activeNav === 'contact' }]}>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    &copy; {year} blog. Crafted with care.
+  </footer>
+
+  <script src="/js/interactions.js" is:inline></script>
+</body>
+</html>

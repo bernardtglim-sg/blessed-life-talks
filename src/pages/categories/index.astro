@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+// Build category map: { slug: { name, count } }
+const categoryMap = new Map<string, { name: string; count: number }>();
+for (const post of posts) {
+  const slug = post.data.category.toLowerCase();
+  const existing = categoryMap.get(slug);
+  if (existing) {
+    existing.count++;
+  } else {
+    categoryMap.set(slug, { name: post.data.category, count: 1 });
+  }
+}
+const categories = Array.from(categoryMap.entries())
+  .map(([slug, { name, count }]) => ({ slug, name, count }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<Base title="Categories" activeNav="categories">
+  <h1 class="page-title">Categories</h1>
+  <p class="page-subtitle">Browse posts by topic.</p>
+
+  <div class="category-grid">
+    {categories.map((cat) => (
+      <a href={`/categories/${cat.slug}/`} class="category-card stagger-item">
+        <h2>{cat.name}</h2>
+        <p class="count">
+          <span class="count-num" data-count={cat.count}>0</span>
+          {cat.count !== 1 ? ' posts' : ' post'}
+        </p>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  category: string;
+}
+
+const { title, description, date, category } = Astro.props;
+const categorySlug = category.toLowerCase();
+const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Base title={title} description={description}>
+  <a href="/" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    All posts
+  </a>
+
+  <article>
+    <div class="post-header stagger-item">
+      <h1 class="page-title">{title}</h1>
+      <div class="meta">
+        <span>{dateStr}</span>
+        <span>&middot;</span>
+        <a href={`/categories/${categorySlug}`} class="badge">{category}</a>
+      </div>
+    </div>
+    <div class="post-content stagger-item" style="animation-delay: 0.1s">
+      <slot />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,25 @@
+---
+export interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  date: Date;
+  category: string;
+}
+
+const { title, slug, description, date, category } = Astro.props;
+const categorySlug = category.toLowerCase();
+const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<article class="post-card stagger-item" data-card data-href={`/blog/${slug}/`}>
+  <h2><a href={`/blog/${slug}/`}>{title}</a></h2>
+  <div class="meta">
+    <span>{dateStr}</span>
+    <a href={`/categories/${categorySlug}`} class="badge">{category}</a>
+  </div>
+  <p class="summary">{description}</p>
+  <span class="arrow">
+    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </span>
+</article>

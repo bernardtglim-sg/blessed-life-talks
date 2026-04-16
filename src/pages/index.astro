@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 6);
+---
+
+<Base title="Home" activeNav="home">
+  <h1 class="page-title">Latest Posts</h1>
+  <p class="page-subtitle">Thoughts on tech, life, and everything in between.</p>
+
+  {posts.length === 0 ? (
+    <p style="color: var(--color-text-secondary)">No posts yet. Check back soon!</p>
+  ) : (
+    <div class="bento-grid">
+      {posts.map((post) => (
+        <PostCard
+          title={post.data.title}
+          slug={post.id}
+          description={post.data.description}
+          date={post.data.date}
+          category={post.data.category}
+        />
+      ))}
+    </div>
+  )}
+</Base>
